@@ -86,6 +86,7 @@ You can also explicitly invoke the translation post-processing directly with
 This will perform update the TMX files with translations from the translation kits, but not do any of the other processing.
 
 The `<okapi:post-translate>` element supports the following attributes:
+
 | Attribute | Definition | Required? |
 | --------- | ----- | ------- |
 | `srcLang` | Source language/locale | Required |
