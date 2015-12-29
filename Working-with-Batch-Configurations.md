@@ -31,6 +31,14 @@ An example of each method can be found in the `example/mkbconf` directory.
         <filterMapping extension=".xml" filterConfig="okf_xmlstream@cdata" />
     </okapi:mkbconf>
 
+#### Issues
+
+When working with bconfs, the paths for any referenced files (for example, a
+SRX file used as a parameter for a segmentation step) should be specified
+relative to the location of the ant buildfile.  In some cases, this may mean
+you need to modify your .pln or .rnb file to update the paths of these
+referenced files.
+
 Exploding bconfs with `<okapi:installbconf>`
 --------------------------------------------
 
