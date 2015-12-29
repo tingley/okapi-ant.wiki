@@ -15,7 +15,7 @@ This process is implemented with the `okapi:translate` task, which is typically 
 
 ### Usage
 
-Most options are specified as attributes on the `<okapi:translate>` element.
+#### The `<okapi:translate>` element
 
 | Attribute | Definition | Required? |
 | --------- | ----- | ------- |
@@ -23,11 +23,32 @@ Most options are specified as attributes on the `<okapi:translate>` element.
 | `tmDir` | Directory containing TMX files. **This directory must exist.** | Optional; defaults to `l10n` |
 | `workDir` | Directory where translation kits are created and stored | Optional; defaults to `work` |
 | `targetDir` | Directory where target files are generated. **This directory must exist.** | Optional; if unset, target files are generated with sources |
+| `filterConfigDir` | Directory to search for custom filter configurations | Optional; defaults to `l10n` |
 | `inEnc` | Input encoding | Optional; defaults to platform default |
 | `outEnc` | Output encoding | Optional; defaults to platform default |
 | `matchThreshold` | TM leverage results below this threshold (0-100) will not be applied | Optional; defaults to 95 |
 | `srx` | Path to SRX file to use for (optional) segmentation step | Optional |
 
+#### Specifying source files
+
+Source files for translation are specified by using nested `<fileset>` elements within `<okapi:translate>`.
+
+#### Specifying filter configurations
+
+Non-default filter configuration mappings can be specified by using nested `<filterMapping>` elements.
+
+| Attribute | Definition | Required? |
+| --------- | ----- | ------- |
+| `extension` | File extension to map, including `.` | Required |
+| `filterConfig` | Filter configuration to use | Required |
+
+A `filterMapping` element might look like this:
+
+    <filterMapping extension=".xml" filterConfig="okf_xmlstream@custom_xml" />
+
+In this case, a custom filter configuration is used.  The directory specified by the `filterConfigDir` attribute on the `<okapi:translate>` element will be searched for this configuration.
+
+#### Example
 An example of using the `okapi:translate` task can be found in the `examples/translate` directory.
 
 *This section needs updating*
