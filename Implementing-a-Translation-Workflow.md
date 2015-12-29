@@ -48,15 +48,42 @@ A `filterMapping` element might look like this:
 
 In this case, a custom filter configuration is used.  The directory specified by the `filterConfigDir` attribute on the `<okapi:translate>` element will be searched for this configuration.
 
+#### Specifying target file locations
+
+Target files are generated within the directory specified by the `workDir` attribute on the `<okapi:translate>` element.  By default, a locale-specific subdirectory will be created, within which the source file path will be recreated.  For example, the French version of a source file `foo/bar/test.html` will be written to `work/fr-fr/foo/bar/test.html`.
+
+This location is mapped using an internal template pattern, which can be optionally overridden using the the nested `<target>` element.
+
+| Attribute | Definition | Required? |
+| --------- | ----- | ------- |
+| `pattern` | Template pattern; see below for syntax | Required; see default below |
+
+The value of the `pattern` attribute is a String that may mix regular characters with these template variables:
+
+| Variable | Value |
+| -------- | ----- |
+| `@{targetBase}` | The `targetDir` directory |
+| `@{dir}` | Directory path within source hierarchy |
+| `@{file}` | File name |
+| `@{locale}` | The locale code |
+| `@{extension}` | The file extension, including `.` |
+
+The default behavior is produced with a default pattern of
+
+    @{targetBase}@{locale}/@{dir}@{file}@{extension}
+
+However, other values are possible.  For example, you could embed the locale code within the target filename itself using
+
+    <target pattern="@{targetBase}@{dir}@{file}_@{locale}@{extension}" />
+
+Using the example above, this would produce a French target file of `work/foo/bar/test_fr-fr.html`.
+
 #### Example
 An example of using the `okapi:translate` task can be found in the `examples/translate` directory.
 
-*This section needs updating*
+### Putting it all together
 
-    <okapi:translate srcLang="en-us" srx="l10n/Segmentation.srx">
-        <filterMapping extension=".properties" filterConfig="okf_properties" />
-        <fileset dir="src" includes="**/Strings.properties" />
-    </okapi:translate>
+*This section needs updating*
 
 Usage:
 - Place TMX files (one for each target language) in a top-level directory such as `l10n` (configurable via the `tmdir` parameter).
