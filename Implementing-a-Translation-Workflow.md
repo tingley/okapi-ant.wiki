@@ -13,9 +13,7 @@ This process is implemented with the `okapi:translate` task, which is typically 
 
 ## Using `<okapi:translate>`
 
-### Usage
-
-#### The `<okapi:translate>` element
+The `<okapi:translate>` element supports these attributes:
 
 | Attribute | Definition | Required? |
 | --------- | ----- | ------- |
@@ -29,11 +27,11 @@ This process is implemented with the `okapi:translate` task, which is typically 
 | `matchThreshold` | TM leverage results below this threshold (0-100) will not be applied | Optional; defaults to 95 |
 | `srx` | Path to SRX file to use for (optional) segmentation step | Optional |
 
-#### Specifying source files
+### Specifying source files
 
 Source files for translation are specified by using nested `<fileset>` elements within `<okapi:translate>`.
 
-#### Specifying filter configurations
+### Specifying filter configurations
 
 Non-default filter configuration mappings can be specified by using nested `<filterMapping>` elements.
 
@@ -48,7 +46,7 @@ A `filterMapping` element might look like this:
 
 In this case, a custom filter configuration is used.  The directory specified by the `filterConfigDir` attribute on the `<okapi:translate>` element will be searched for this configuration.
 
-#### Specifying target file locations
+### Specifying target file locations
 
 Target files are generated within the directory specified by the `workDir` attribute on the `<okapi:translate>` element.  By default, a locale-specific subdirectory will be created, within which the source file path will be recreated.  For example, the French version of a source file `foo/bar/test.html` will be written to `work/fr-fr/foo/bar/test.html`.
 
@@ -78,9 +76,24 @@ However, other values are possible.  For example, you could embed the locale cod
 
 Using the example above, this would produce a French target file of `work/foo/bar/test_fr-fr.html`.
 
-### Running the post-translation step directly
+### Example
 
-You can also explicitly invoke the translation post-processing directly with
+An example of using the `okapi:translate` task can be found in the `examples/translate` directory.  You can run `ant` once in this directory to generate the translation kit for the source file, and then run it again to generate target files and TMX based on the translated kit.  (You may need to move the translation kit elsewhere on your disk before opening it in OmegaT, to avoid OmegaT detecting the okapi-ant git repository as a team translation project.)
+
+### Notes
+
+- TMX files should be placed in the TM directory (`l10n` by default, or the value of `tmDir`).  You must have one TMX file for each target locale.  The `okapi:translate` task determines what target locales are in use based on the TMX files it discovers, so if you are bootstrapping your translation you will need to create a TMX containing a dummy TU.
+- `<filterMapping>` elements should be used if you need a custom filter configuration, or a filter configuration that does not match one of Okapi's defaults.  The built-in mappings (`.html` --> `okf_html`) don't need to be specified.
+- OmegaT translation kits will be automatically generated in `${tmdir}/work` for any languages that are detected to be incomplete. Suppress this by setting `-Dokapi.generate=false`.
+- OmegaT translation kits that have been modified will automatically be post-processed to generate a new TMX for the kit's language in the TM Directory.  For the task to detect modified kits, you must be sure to "Create Translated Document" in OmegaT.
+- You will likely want to add your work directory (`work`, or the value of `workDir`) to your `.gitignore` file.
+- You may also want to ignore translated versions of your files. For example, if your source file is `Strings.properties` and your target files embed the locale in the file name, you might ignore `Strings_*.properties`.
+- If your source strings contain leading or trailing whitespace, you may have to adjust OmegaT's handling of whitespace in order to get perfect matches.
+- Correct handling of inline codes requires OmegaT 3.1.0 or later, with `Options > External TMXs > Use XML for standalone tags` turned ON.
+
+## Using `<okapi:post-translate>`
+
+Optionally, you can explicitly invoke the translation post-processing directly with
   `<okapi:post-translate srcLang="en-us" />`
 
 This will perform update the TMX files with translations from the translation kits, but not do any of the other processing.
@@ -93,19 +106,6 @@ The `<okapi:post-translate>` element supports the following attributes:
 | `tmDir` | Directory containing TMX files. **This directory must exist.** | Optional; defaults to `l10n` |
 | `workDir` | Directory where translation kits are created and stored | Optional; defaults to `work` |
 
-#### Example
-
-An example of using the `okapi:translate` task can be found in the `examples/translate` directory.  You can run `ant` once in this directory to generate the translation kit for the source file, and then run it again to generate target files and TMX based on the translated kit.  (You may need to move the translation kit elsewhere on your disk before opening it in OmegaT, to avoid OmegaT detecting the okapi-ant git repository as a team translation project.)
+### Example
 
 An example of the `okapi:post-translate` task can be found in the `examples/post-translate` directory.
-
-### Notes
-
-- TMX files should be placed in the TM directory (`l10n` by default, or the value of `tmDir`).  You must have one TMX file for each target locale.  The `okapi:translate` task determines what target locales are in use based on the TMX files it discovers, so if you are bootstrapping your translation you will need to create a TMX containing a dummy TU.
-- `<filterMapping>` elements should be used if you need a custom filter configuration, or a filter configuration that does not match one of Okapi's defaults.  The built-in mappings (`.html` --> `okf_html`) don't need to be specified.
-- OmegaT translation kits will be automatically generated in `${tmdir}/work` for any languages that are detected to be incomplete. Suppress this by setting `-Dokapi.generate=false`.
-- OmegaT translation kits that have been modified will automatically be post-processed to generate a new TMX for the kit's language in the TM Directory.  For the task to detect modified kits, you must be sure to "Create Translated Document" in OmegaT.
-- You will likely want to add your work directory (`work`, or the value of `workDir`) to your `.gitignore` file.
-- You may also want to ignore translated versions of your files. For example, if your source file is `Strings.properties` and your target files embed the locale in the file name, you might ignore `Strings_*.properties`.
-- If your source strings contain leading or trailing whitespace, you may have to adjust OmegaT's handling of whitespace in order to get perfect matches.
-- Correct handling of inline codes requires OmegaT 3.1.0 or later, with `Options > External TMXs > Use XML for standalone tags` turned ON.
