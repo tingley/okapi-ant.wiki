@@ -5,7 +5,7 @@ Creating bconfs with `<okapi:mkbconf>`
 
 This task provides similar functionality to the "Export Batch Configuration" feature in Rainbow.  `<okapi:mkbconf>` can either generate a bconf based on a Rainbow settings (`.rnb`) file, or a combination of component files such as a pipeline (`.pln`) file and filter configuration (`.fprm`) files.
 
-An example of each method can be found in the `example/mkbconf` directory.
+An example of each method can be found in the `examples/mkbconf` directory.
 
 ### Generating from a settings file
     <okapi:mkbconf settings="config/settings.rnb"
@@ -45,7 +45,7 @@ Exploding bconfs with `<okapi:installbconf>`
 This task provides similar functionality to the "Install Batch Configuration"
 feature in Rainbow.
 
-An example can be found in the `example/installbconf` directory.
+An example can be found in the `examples/installbconf` directory.
 
     <!-- Very simple: write the contents of output.bconf to
        - the installed_bconf directory, which much exist and be empty. -->
