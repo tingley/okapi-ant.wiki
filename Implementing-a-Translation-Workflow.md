@@ -11,8 +11,24 @@ This process is implemented with the `okapi:translate` task, which is typically 
 * The kits are translated in OmegaT.
 * `okapi:translate` is run a second time to regenerate the target assets and update the TMX to include the completed translations.
 
-Using `<okapi:translate>`
--------------------------
+## Using `<okapi:translate>`
+
+### Usage
+
+Most options are specified as attributes on the `<okapi:translate>` element.
+
+| Attribute | Definition | Required? |
+| --------- | ----- | ------- |
+| `srcLang` | Source language/locale | Required |
+| `tmDir` | Directory containing TMX files. **This directory must exist.** | Optional; defaults to `l10n` |
+| `workDir` | Directory where translation kits are created and stored | Optional; defaults to `work` |
+| `targetDir` | Directory where target files are generated. **This directory must exist.** | Optional; if unset, target files are generated with sources |
+| `inEnc` | Input encoding | Optional; defaults to platform default |
+| `outEnc` | Output encoding | Optional; defaults to platform default |
+| `matchThreshold` | TM leverage results below this threshold (0-100) will not be applied | Optional; defaults to 95 |
+| `srx` | Path to SRX file to use for (optional) segmentation step | Optional |
+
+An example of using the `okapi:translate` task can be found in the `examples/translate` directory.
 
 *This section needs updating*
 
