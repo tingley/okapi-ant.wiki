@@ -1,0 +1,51 @@
+_This section refers to an unreleased feature._
+
+`okapi:ant` implements a basic TMX-driven translation workflow that includes:
+* Leveraging source assets against existing TMX per-target locale
+* Generating pre-translated target assets based on TMX leverage
+* Generating OmegaT translation kits for any untranslated source strings
+* Updating TMX files based on the completed translation kits.
+
+This process is implemented with the `okapi:translate` task, which is typically run in twice over the course of the workflow:
+* `okapi:translate` is run to leverage source assets against existing TMX.  This will create pre-translated target assets and, if necessary, generate OmegaT translation kits for translation.
+* The kits are translated in OmegaT.
+* `okapi:translate` is run a second time to regenerate the target assets and update the TMX to include the completed translations.
+
+Using `<okapi:translate>`
+-------------------------
+
+*This section needs updating*
+
+    <okapi:translate srcLang="en-us" srx="l10n/Segmentation.srx">
+        <filterMapping extension=".properties" filterConfig="okf_properties" />
+        <fileset dir="src" includes="**/Strings.properties" />
+    </okapi:translate>
+
+Usage:
+- Place TMX files (one for each target language) in a top-level directory such as `l10n` (configurable via the `tmdir` parameter).
+- Specify all files to be translated via `<fileset>`s. The translated files will be output to `source/file/path/${basename}_${targetLocale}.${ext}`.
+- Specify `<filterMapping>`s if using custom filters or if Okapi cannot auto-detect an appropriate filter.
+- OmegaT translation kits will be automatically generated in `${tmdir}/work` for any languages that are detected to be incomplete. Suppress this by setting
+  e.g. `-Dokapi.generate=false`.
+- OmegaT translation kits that have been modified will automatically be post-processed to generate a new TMX for the kit's language in `${tmdir}`.
+
+Additional supported parameters (specified as attributes on `<okapi:translate>`):
+- `tmdir`: The location of the TMX files and tkit `work` directory. `l10n` by default.
+- `inEnc`: The encoding of the input files. The default value depends on your system. This is only used if the filter cannot detect the proper encoding.
+- `outEnc`: The encoding of the output files. The default value depends on your system.
+- `matchThreshold`: The minimum required matching percentage for leveraging
+- `filterConfigDir`: The location of any custom filter configurations. `tmdir` is used
+  by default.
+- `srx`: The path of an SRX file to be used for segmenting. Specify this relative
+  to the repository root.
+
+Notes:
+- You will likely want to add `/${tmdir}/work` to your `.gitignore` file.
+- You may also want to ignore translated versions of your files. Ex:
+  If your source is `Strings.properties` then ignore `Strings_*.properties`.
+- You can also explicitly invoke the translation post-processing with
+  `<okapi:post-translate srcLang="en-us" />`.
+- If your source strings contain leading or trailing whitespace, you may have to
+  adjust OmegaT's handling of whitespace in order to get perfect matches.
+- Correct handling of inline codes requires OmegaT 3.1.0 or later, with
+  Options > External TMXs > Use XML for standalone tags turned ON.
