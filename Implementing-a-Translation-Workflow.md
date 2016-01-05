@@ -78,7 +78,7 @@ Using the example above, this would produce a French target file of `work/foo/ba
 
 ### Example
 
-An example of using the `okapi:translate` task can be found in the `examples/translate` directory.  You can run `ant` once in this directory to generate the translation kit for the source file, and then run it again to generate target files and TMX based on the translated kit.  (You may need to move the translation kit elsewhere on your disk before opening it in OmegaT, to avoid OmegaT detecting the okapi-ant git repository as a team translation project.)
+An example of using the `okapi:translate` task can be found in the `examples/translate` directory.  You can run `ant` once in this directory to generate the translation kit for the source file.  Then run the `ant complete` target to copy a translated XLIFF file into the kit and run the `okapi:translate` task a second time in order to generate target files and TMX based on the translated kit.  (If you want to experiment with translating the XLIFF youself, you will need to move the translation kit elsewhere on your disk before opening it in OmegaT, to avoid OmegaT detecting the okapi-ant git repository as a team translation project.)
 
 ### Notes
 
