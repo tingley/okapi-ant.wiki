@@ -1,5 +1,3 @@
-_This section refers to an unreleased feature._
-
 okapi-ant implements a basic TMX-driven translation workflow that includes:
 * Leveraging source assets against existing TMX per-target locale
 * Generating pre-translated target assets based on TMX leverage
