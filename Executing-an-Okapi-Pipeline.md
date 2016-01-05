@@ -1,4 +1,3 @@
-_This section refers to an unreleased feature._
 _This feature is experimental._
 
 okapi-ant allows you to execute an arbitrary Okapi pipeline on a set of source files to produce target files or other execution artifacts.  This is done using the `okapi:exec-pipeline` task.
